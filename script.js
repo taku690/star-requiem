@@ -2,8 +2,8 @@ const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 const player = {
-    x: 400,
-    y: 520,
+    x: 240,
+    y: 700,
     width: 40,
     height: 40,
     speed: 6
