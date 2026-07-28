@@ -182,6 +182,62 @@ let enemySpawnTimer = 0;
 
 document.addEventListener("keydown", keyDownHandler);
 document.addEventListener("keyup", keyUpHandler);
+canvas.addEventListener(
+    "touchstart",
+    function() {
+
+        if (gameState === "title") {
+
+            storyPage = 0;
+            gameState = "story";
+
+        } else if (gameState === "story") {
+
+            storyPage++;
+
+            if (
+                storyPage >=
+                prologue.length
+            ) {
+
+                currentDialogue =
+                    dialogue;
+
+                dialogueIndex = 0;
+
+                gameState =
+                    "dialogue";
+            }
+
+        } else if (
+            gameState === "dialogue"
+        ) {
+
+            dialogueIndex++;
+
+            if (
+                dialogueIndex >=
+                currentDialogue.length
+            ) {
+
+                gameState = "stage";
+                stageStartTimer = 0;
+
+            }
+
+        }
+
+    }
+);
+canvas.addEventListener(
+    "touchmove",
+    touchMoveHandler
+);
+
+canvas.addEventListener(
+    "touchstart",
+    touchMoveHandler
+);
 
 function keyDownHandler(e) {
     if (
@@ -431,6 +487,22 @@ function keyUpHandler(e) {
     if (e.code === "Space") {
     shootPressed = false;
     }
+}
+
+function touchMoveHandler(e) {
+
+    e.preventDefault();
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    const touch =
+        e.touches[0];
+
+    player.x =
+        touch.clientX -
+        rect.left;
+
 }
 
 function firePlayerBullet() {
@@ -3121,10 +3193,9 @@ if (
 }    shootTimer++;
 
 if (
-    shootPressed &&
     shootTimer > 10
-) {
-
+)
+{
     firePlayerBullet();
 
     shootTimer = 0;
