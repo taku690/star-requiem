@@ -184,7 +184,9 @@ document.addEventListener("keydown", keyDownHandler);
 document.addEventListener("keyup", keyUpHandler);
 canvas.addEventListener(
     "touchstart",
-    function() {
+    function(e) {
+
+        e.preventDefault();
 
         if (gameState === "title") {
 
@@ -234,10 +236,6 @@ canvas.addEventListener(
     touchMoveHandler
 );
 
-canvas.addEventListener(
-    "touchstart",
-    touchMoveHandler
-);
 
 function keyDownHandler(e) {
     if (
